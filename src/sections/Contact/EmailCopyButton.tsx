@@ -41,6 +41,9 @@ export default function EmailCopyButton({ email }: EmailCopyButtonProps) {
       >
         {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
       </button>
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? t.contact.emailCopied : ''}
+      </span>
     </div>
   )
 }

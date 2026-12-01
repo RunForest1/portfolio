@@ -16,13 +16,17 @@ export interface Project {
     repo?: string // формат "owner/repo", отсюда же тянутся живые данные
     demo?: string
   }
-  cover: Image // обложка в гриде и в OG
+  cover: Image // обложка в гриде
+  /** Отдельная растровая картинка для Open Graph: соцсети не показывают SVG. */
+  ogImage?: string
   featured?: boolean // крупная карточка в гриде
-  case?: ProjectCase // если есть — карточка ведёт на /work/:slug
+  case?: ProjectCase // если есть — карточка ведёт на /work/:slug/
 }
 
 export interface Image {
   src: string
+  /** Готовый srcSet с вариантами в WebP для адаптивной загрузки. */
+  srcSet?: string
   alt: LocalizedText // пустая строка на обоих языках — если картинка декоративная
   width: number // обязательно, иначе поедет CLS
   height: number

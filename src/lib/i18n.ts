@@ -13,23 +13,39 @@ export function pick(locale: Locale, text: LocalizedText): string {
  */
 const STRINGS = {
   ru: {
+    layout: {
+      skipToContent: 'К содержанию',
+    },
     header: {
       mainNav: 'Основная навигация',
-      homeLabel: 'RunForest1 — на главную',
+      homeLabel: 'Никита — на главную',
       openMenu: 'Открыть меню',
       closeMenu: 'Закрыть меню',
-      switchLanguage: 'Переключить язык интерфейса на английский',
+      switchLanguage: 'Переключить язык интерфейса на английский (EN)',
       switchToLight: 'Переключить на светлую тему',
       switchToDark: 'Переключить на тёмную тему',
     },
     nav: {
-      projects: 'Проекты',
-      stack: 'Стек',
+      experience: 'Опыт',
       contact: 'Контакты',
+      projects: 'Проекты',
     },
     hero: {
-      tagline: 'Фронтенд-разработчик: React, TypeScript, Tailwind CSS, three.js',
+      experienceLabel: 'Коммерческий опыт',
+      locationLabel: 'Локация',
+      developmentLabel: 'Опыт разработки',
+      since: 'с',
       contactCta: 'Связаться',
+      resumeCta: 'Резюме',
+    },
+    experience: {
+      title: 'Опыт',
+      commercialTitle: 'Коммерческий опыт',
+      developmentTitle: 'Опыт разработки',
+      tasksTitle: 'Задачи',
+      stackTitle: 'Стек',
+      educationTitle: 'Образование',
+      present: 'настоящее время',
     },
     work: {
       title: 'Проекты',
@@ -38,15 +54,6 @@ const STRINGS = {
       emptySuffix: 'проектов пока нет.',
       resetFilter: 'Сбросить фильтр',
       stackAriaLabel: 'Стек проекта',
-    },
-    stack: {
-      title: 'Стек',
-      categories: {
-        frontend: 'Фронтенд',
-        backend: 'Бэкенд',
-        infra: 'Инфраструктура',
-        tooling: 'Инструменты',
-      },
     },
     contact: {
       copyEmail: 'Скопировать email',
@@ -59,6 +66,7 @@ const STRINGS = {
       demo: 'Демо',
       repo: 'Репозиторий',
       backHome: 'На главную',
+      keyResults: 'Ключевые результаты',
       problem: 'Задача',
       solution: 'Решение',
       outcome: 'Результат',
@@ -73,6 +81,16 @@ const STRINGS = {
       nextProject: 'Следующий проект',
       otherProjectsAriaLabel: 'Другие проекты',
     },
+    resume: {
+      title: 'Резюме',
+      download: 'Скачать PDF',
+      hint: 'В диалоге печати выберите «Сохранить как PDF».',
+      backHome: 'На главную',
+      contacts: 'Контакты',
+      projects: 'Проекты',
+      technologies: 'Технологии',
+      experiencePrefix: 'Коммерческий опыт:',
+    },
     status: {
       live: 'Завершён',
       wip: 'В разработке',
@@ -85,23 +103,39 @@ const STRINGS = {
     },
   },
   en: {
+    layout: {
+      skipToContent: 'Skip to content',
+    },
     header: {
       mainNav: 'Main navigation',
-      homeLabel: 'RunForest1 — home',
+      homeLabel: 'Nikita — home',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
-      switchLanguage: 'Switch interface language to Russian',
+      switchLanguage: 'Switch interface language to Russian (RU)',
       switchToLight: 'Switch to light theme',
       switchToDark: 'Switch to dark theme',
     },
     nav: {
-      projects: 'Projects',
-      stack: 'Stack',
+      experience: 'Experience',
       contact: 'Contact',
+      projects: 'Projects',
     },
     hero: {
-      tagline: 'Frontend developer: React, TypeScript, Tailwind CSS, three.js',
+      experienceLabel: 'Commercial experience',
+      locationLabel: 'Location',
+      developmentLabel: 'Development experience',
+      since: 'since',
       contactCta: 'Get in touch',
+      resumeCta: 'Resume',
+    },
+    experience: {
+      title: 'Experience',
+      commercialTitle: 'Commercial experience',
+      developmentTitle: 'Development experience',
+      tasksTitle: 'Tasks',
+      stackTitle: 'Stack',
+      educationTitle: 'Education',
+      present: 'present',
     },
     work: {
       title: 'Projects',
@@ -110,15 +144,6 @@ const STRINGS = {
       emptySuffix: 'yet.',
       resetFilter: 'Reset filter',
       stackAriaLabel: 'Project stack',
-    },
-    stack: {
-      title: 'Stack',
-      categories: {
-        frontend: 'Frontend',
-        backend: 'Backend',
-        infra: 'Infrastructure',
-        tooling: 'Tools',
-      },
     },
     contact: {
       copyEmail: 'Copy email',
@@ -131,6 +156,7 @@ const STRINGS = {
       demo: 'Demo',
       repo: 'Repository',
       backHome: 'Back to home',
+      keyResults: 'Key results',
       problem: 'Problem',
       solution: 'Solution',
       outcome: 'Outcome',
@@ -144,6 +170,16 @@ const STRINGS = {
       prevProject: 'Previous project',
       nextProject: 'Next project',
       otherProjectsAriaLabel: 'Other projects',
+    },
+    resume: {
+      title: 'Resume',
+      download: 'Download PDF',
+      hint: 'In the print dialog, choose “Save as PDF”.',
+      backHome: 'Back to home',
+      contacts: 'Contacts',
+      projects: 'Projects',
+      technologies: 'Technologies',
+      experiencePrefix: 'Commercial experience:',
     },
     status: {
       live: 'Completed',

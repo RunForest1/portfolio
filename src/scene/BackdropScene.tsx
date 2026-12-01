@@ -1,6 +1,7 @@
 import { Canvas } from '@react-three/fiber'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import clsx from 'clsx'
+import { useUIStore } from '@/app/store'
 import ParallaxLayer from './layers/ParallaxLayer'
 import { useReducedMotion } from './hooks/useReducedMotion'
 import { useInViewport } from './hooks/useInViewport'
@@ -37,11 +38,16 @@ export default function BackdropScene({ muted = false }: BackdropSceneProps) {
   const inViewport = useInViewport(wrapperRef)
   const documentHidden = useDocumentHidden()
   const isMobile = useIsMobileViewport()
+  const theme = useUIStore((state) => state.theme)
   const pointerRef = usePointerParallax(!reducedMotion && !muted)
   const scrollRef = useScrollProgress(!reducedMotion)
 
   const totalPoints = isMobile ? POINTS_MOBILE : POINTS_DESKTOP
-  const pointColor = readCssVar('--color-haze', POINT_COLOR)
+  // Тема применяется к <html> синхронно в store, поэтому к моменту рендера
+  // CSS-переменные уже актуальны; theme в зависимостях заставляет перечитать
+  // цвет при переключении.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- theme changes the CSS variable; the callback reads it from the DOM.
+  const pointColor = useMemo(() => readCssVar('--scene-point', POINT_COLOR), [theme])
 
   // reduced-motion: рендерим один кадр через frameloop="demand" и больше не
   // трогаем invalidate() — этим и достигается «статичный кадр и остановка».
@@ -52,7 +58,7 @@ export default function BackdropScene({ muted = false }: BackdropSceneProps) {
       : 'always'
 
   return (
-    <div ref={wrapperRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10">
+    <div ref={wrapperRef} aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 print:hidden">
       <div className={clsx('h-full w-full', muted && 'opacity-35')}>
         <Canvas
           dpr={DPR_RANGE}

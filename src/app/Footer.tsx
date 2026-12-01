@@ -1,15 +1,17 @@
 import clsx from 'clsx'
-import { useT } from '@/lib/i18n'
+import { SITE_NAME } from '@/data/site'
+import { pick, useLocale, useT } from '@/lib/i18n'
 import { useUIStore } from './store'
 
 export default function Footer() {
   const liteMode = useUIStore((state) => state.liteMode)
   const toggleLiteMode = useUIStore((state) => state.toggleLiteMode)
   const t = useT()
+  const locale = useLocale()
   const year = new Date().getFullYear()
 
   return (
-    <footer className="mx-auto max-w-[1200px] border-t border-steel px-6 py-12 md:px-16">
+    <footer className="mx-auto max-w-[1200px] border-t border-steel px-6 py-12 md:px-16 print:hidden">
       <div className="flex flex-wrap items-center justify-between gap-6">
         <button
           type="button"
@@ -35,7 +37,7 @@ export default function Footer() {
           {t.footer.liteMode}
         </button>
         <p className="mono text-xs text-haze">
-          © <time dateTime={String(year)}>{year}</time> RunForest1
+          © <time dateTime={String(year)}>{year}</time> {pick(locale, SITE_NAME)}
         </p>
       </div>
     </footer>

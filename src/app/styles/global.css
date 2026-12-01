@@ -28,6 +28,9 @@
 @layer base {
   :root {
     color-scheme: dark;
+    /* Цвет точек сцены: на тёмном фоне haze, на светлом — steel, иначе
+       решётка становится слишком контрастной и мешает читать. */
+    --scene-point: var(--color-haze);
   }
 
   /*
@@ -48,6 +51,7 @@
     --color-haze: #4d5760;
     --color-ice: #10151c;
     --color-signal: #ad3609;
+    --scene-point: var(--color-steel);
   }
 
   body {
@@ -75,6 +79,10 @@
     outline: 2px solid var(--color-signal);
     outline-offset: 3px;
   }
+
+  dialog::backdrop {
+    background: color-mix(in srgb, var(--color-void) 90%, transparent);
+  }
 }
 
 @layer utilities {
@@ -100,5 +108,46 @@
     .animate-hero-in {
       animation: none;
     }
+  }
+}
+
+/* Резюме печатается в светлой теме на A4 независимо от темы сайта. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  :root {
+    color-scheme: light;
+    --color-void: #ffffff;
+    --color-hull: #ffffff;
+    --color-steel: #c5ccd4;
+    --color-haze: #4d5760;
+    --color-ice: #10151c;
+    --color-signal: #ad3609;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #10151c;
+  }
+
+  .resume {
+    max-width: none;
+    padding: 0;
+    color: #10151c;
+  }
+
+  .resume section,
+  .resume article {
+    break-inside: avoid;
+  }
+
+  .resume h1,
+  .resume h2,
+  .resume h3,
+  .resume h4 {
+    break-after: avoid;
   }
 }

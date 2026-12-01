@@ -11,7 +11,7 @@ const NOISE =
  */
 export default function GradientGround() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-20">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-20 print:hidden">
       <div
         className="absolute inset-0"
         style={{

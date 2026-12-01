@@ -6,7 +6,7 @@ interface TagProps {
   className?: string
 }
 
-/** Пилюля для меток стека и статуса — переиспользуется в карточках проекта и в секции Stack. */
+/** Пилюля для меток стека и статуса — переиспользуется в карточках и опыте. */
 export default function Tag({ children, className }: TagProps) {
   return (
     <span

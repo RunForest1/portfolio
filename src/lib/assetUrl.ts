@@ -7,3 +7,15 @@
 export function withBase(path: string): string {
   return import.meta.env.BASE_URL.replace(/\/$/, '') + path
 }
+
+/** srcSet — это список «URL ширина»; withBase нужен каждому URL отдельно. */
+export function withBaseSrcSet(srcSet: string): string {
+  return srcSet
+    .split(',')
+    .map((candidate) => {
+      const [url, descriptor] = candidate.trim().split(/\s+/)
+      if (!url) return candidate
+      return withBase(url) + (descriptor ? ` ${descriptor}` : '')
+    })
+    .join(', ')
+}

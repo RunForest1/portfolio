@@ -3,13 +3,19 @@ import type { LocalizedText } from '@/types/i18n'
 
 /**
  * Скриншоты кейса лежат в `public/gallery/<slug>/<файл>` — одна папка на
- * проект, имя папки совпадает со `slug` (см. README, раздел «Adding a
- * project's gallery»). Ширину и высоту нельзя вычислить автоматически без
- * дополнительного пакета для сборки, а новые зависимости без явного запроса
- * не добавляем (CLAUDE.md, раздел 2) — поэтому их указывают руками, как у
- * настоящего файла (смотрите в свойствах файла на компьютере или в любом
- * просмотрщике изображений).
+ * проект, имя папки совпадает со `slug`. Для PNG рядом генерируются WebP-
+ * варианты 640/1280/исходная ширина: карточки и галерея отдают `srcSet`,
+ * поэтому тяжёлый оригинал скачивается только на больших экранах.
  */
 export function galleryImage(slug: string, file: string, width: number, height: number, alt: LocalizedText): Image {
-  return { src: `/gallery/${slug}/${file}`, width, height, alt }
+  const stem = file.replace(/\.[^.]+$/, '')
+  const extension = file.split('.').pop()?.toLowerCase()
+  const srcSet =
+    extension === 'png' && width > 1280
+      ? [640, 1280, width]
+          .map((variantWidth) => `/gallery/${slug}/${stem}-${variantWidth}.webp ${variantWidth}w`)
+          .join(', ')
+      : undefined
+
+  return { src: `/gallery/${slug}/${file}`, srcSet, width, height, alt }
 }

@@ -9,11 +9,15 @@ import type { LocalizedText } from '@/types/i18n'
  * поправить base в vite.config.ts на '/' и продублированные теги в index.html).
  */
 export const SITE_URL = 'https://runforest1.github.io/portfolio'
-export const SITE_NAME = 'RunForest1'
+
+export const SITE_NAME: LocalizedText = {
+  ru: 'Никита',
+  en: 'Nikita',
+}
 
 export const SITE_DESCRIPTION: LocalizedText = {
-  ru: 'Фронтенд-разработчик: React, TypeScript, Tailwind CSS, three.js. Портфолио с разбором проектов.',
-  en: 'Frontend developer: React, TypeScript, Tailwind CSS, three.js. A portfolio with in-depth project case studies.',
+  ru: 'Никита — фронтенд-разработчик из Томска. React, TypeScript, Bitrix, вёрстка и парсинг данных. Портфолио и резюме.',
+  en: 'Nikita — a frontend developer from Tomsk. React, TypeScript, Bitrix, markup and data parsing. Portfolio and resume.',
 }
 
 export const JOB_TITLE: LocalizedText = {

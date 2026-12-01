@@ -33,34 +33,45 @@ export default function Work() {
   return (
     <Section id="work" title={t.work.title}>
       {availableStack.length > 0 && (
-        <ul className="mt-8 flex flex-wrap gap-2" aria-label={t.work.filterAriaLabel}>
-          {availableStack.map((tech) => {
-            const isActive = tech.id === activeTech
-            return (
-              <li key={tech.id}>
-                <button
-                  type="button"
-                  aria-pressed={isActive}
-                  onClick={() => toggleTech(tech.id)}
-                  className={clsx(
-                    'rounded-[2px] border px-3 py-1.5 text-xs transition-colors duration-150 ease-out',
-                    isActive
-                      ? 'border-signal text-signal'
-                      : 'border-steel text-haze hover:border-signal hover:text-ice',
-                  )}
-                >
-                  {tech.label}
-                </button>
-              </li>
-            )
-          })}
-        </ul>
+        <details className="mt-8 border border-steel" open={Boolean(activeTech)}>
+          <summary className="cursor-pointer px-4 py-3 text-sm text-haze transition-colors duration-150 ease-out hover:text-ice">
+            {t.work.filterAriaLabel}
+            {activeTech && (
+              <span className="mono ml-2 text-signal">{stack.find((tech) => tech.id === activeTech)?.label}</span>
+            )}
+          </summary>
+          <ul className="flex flex-wrap gap-2 px-4 pb-4" aria-label={t.work.filterAriaLabel}>
+            {availableStack.map((tech) => {
+              const isActive = tech.id === activeTech
+              return (
+                <li key={tech.id}>
+                  <button
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => toggleTech(tech.id)}
+                    className={clsx(
+                      'rounded-[2px] border px-3 py-1.5 text-xs transition-colors duration-150 ease-out',
+                      isActive
+                        ? 'border-signal text-signal'
+                        : 'border-steel text-haze hover:border-signal hover:text-ice',
+                    )}
+                  >
+                    {tech.label}
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </details>
       )}
 
       {filtered.length > 0 ? (
         <ul className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
           {filtered.map((project) => (
-            <li key={project.slug} className={project.featured ? 'md:col-span-2' : undefined}>
+            <li
+              key={project.slug}
+              className={project.featured || filtered.length === 1 ? 'md:col-span-2' : undefined}
+            >
               <ProjectCard project={project} />
             </li>
           ))}

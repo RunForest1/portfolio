@@ -38,11 +38,14 @@ export const projects: Project[] = [
       repo: 'RunForest1/nursery',
     },
     cover: {
-      src: '/gallery/nursery/nursery-01.png',
+      src: '/covers/nursery.webp',
+      srcSet: '/covers/nursery-800.webp 800w, /covers/nursery.webp 1600w',
       alt: { ru: 'Страница упражнения: редактор кода, примеры и результаты тестов', en: 'Exercise page: code editor, examples and test results' },
-      width: 1825,
-      height: 956,
+      width: 1600,
+      height: 1000,
     },
+    ogImage: '/og/nursery.png',
+    featured: true,
     case: {
       problem: {
         ru: 'Я готовлюсь к вступительному экзамену в вуз и к собеседованиям на фронтенд-разработчика. Конспекты без практики не запоминаются, а задачи без теории превращаются в угадывание ответа. Нужно было одно место, где после каждой темы сразу идёт проверка понимания, а сам материал — обычные файлы, которые удобно писать и хранить в git. Ещё одной целью проекта было получить опыт разработки с помощью агента Claude Code и изучить его внутренний инструментарий.',
@@ -84,8 +87,8 @@ export const projects: Project[] = [
     slug: 'ranger',
     title: { ru: 'Ranger — CI/CD-хаб для одного сервера', en: 'Ranger — a CI/CD hub for a single server' },
     tagline: {
-      ru: 'Сборка, деплой в Docker, логи и метрики в одной вкладке: лёгкая замена Jenkins + Portainer.',
-      en: 'Builds, Docker deploys, logs and metrics in one tab: a lightweight Jenkins + Portainer replacement.',
+      ru: 'Сборка, деплой в Docker, логи и метрики в одной вкладке — замена Jenkins + Portainer.',
+      en: 'Builds, Docker deploys, logs and metrics in one tab — a lighter Jenkins + Portainer.',
     },
     year: 2026,
     role: { ru: 'Full-stack', en: 'Full-stack' },
@@ -113,11 +116,13 @@ export const projects: Project[] = [
       repo: 'RunForest1/ranger',
     },
     cover: {
-      src: '/gallery/ranger/ranger-02.png',
+      src: '/covers/ranger.webp',
+      srcSet: '/covers/ranger-800.webp 800w, /covers/ranger.webp 1600w',
       alt: { ru: 'Метрики хоста и список Docker-контейнеров', en: 'Host metrics and the Docker container list' },
-      width: 1825,
-      height: 956,
+      width: 1600,
+      height: 1000,
     },
+    ogImage: '/og/ranger.png',
     case: {
       problem: {
         ru: 'У меня один домашний сервер и несколько своих проектов. Держать для них три отдельных сервиса — CI, панель контейнеров и мониторинг — избыточно, а деплоить руками через ssh + git pull + docker build надоело. Нужен был один инструмент на весь путь от коммита до работающего контейнера для сервера и 2–5 доверенных пользователей. Ещё одной целью проекта было получить опыт разработки с помощью агента Claude Code и изучить его внутренний инструментарий.',
@@ -147,70 +152,6 @@ export const projects: Project[] = [
         galleryImage('ranger', 'ranger-04.png', 1825, 956, {
           ru: 'Встроенная документация',
           en: 'Built-in documentation',
-        }),
-      ],
-    },
-  },
-  {
-    slug: 'forest-ui',
-    title: { ru: 'Forest UI — дизайн-система', en: 'Forest UI — a design system' },
-    tagline: {
-      ru: 'Токены, четыре темы и доступные React-компоненты для проектов на Tailwind 4.',
-      en: 'Design tokens, four themes and accessible React primitives for Tailwind 4 projects.',
-    },
-    year: 2026,
-    role: { ru: 'Frontend', en: 'Frontend' },
-    status: 'live',
-    stack: ['react', 'typescript', 'tailwindcss', 'vite', 'vitest'],
-    highlights: [
-      {
-        ru: 'Один акцентный цвет и нейтральная шкала: названия токенов не меняются, меняются значения — тема и палитра переключаются двумя атрибутами на <html>',
-        en: "One accent color and a neutral scale: token names stay, values change — theme and palette switch with two attributes on <html>",
-      },
-      {
-        ru: 'Компоненты не знают о роутере, сторе и i18n: тексты, ссылки и состояние приходят через props',
-        en: 'Components know nothing about the router, store or i18n: texts, links and state come in through props',
-      },
-      {
-        ru: 'Доступность по умолчанию: видимый фокус, обязательные подписи, статус цветом и текстом, нативный <dialog>',
-        en: 'Accessible by default: visible focus, required labels, status by color and text, native <dialog>',
-      },
-      {
-        ru: 'Живое демо с кодом и props каждого компонента, сборка пакета и релизы через GitHub Actions',
-        en: 'A live demo with code and props for every component, plus package builds and releases through GitHub Actions',
-      },
-    ],
-    links: {
-      repo: 'RunForest1/forest-ui',
-      demo: 'https://runforest1.github.io/forest-ui/',
-    },
-    cover: {
-      src: '/gallery/forest-ui/forest-ui-01.png',
-      alt: { ru: 'Демо Forest UI: тёмная тема, холодная палитра', en: 'Forest UI demo: dark theme, cold palette' },
-      width: 1280,
-      height: 760,
-    },
-    case: {
-      problem: {
-        ru: 'Одни и те же Button, ThemeToggle и Badge были скопированы в пять моих проектов и успели разойтись между собой. Нужен был единый визуальный язык, из которого стартуют новые проекты, и который не тащит за собой чужой роутер, стор или систему переводов.',
-        en: 'The same Button, ThemeToggle and Badge had been copy-pasted into five of my projects and had drifted apart. I needed one design language that new projects start from, without dragging along anyone\'s router, store or translation system.',
-      },
-      solution: {
-        ru: 'Пакет @forest/ui: дизайн-токены в CSS (bg-void, border-steel, text-haze), четыре готовых набора значений — тема dark/light и палитра cold/warm — и React-примитивы: кнопки, формы, карточки, меню, модальные окна, хлебные крошки. Варианты описаны через class-variance-authority, а переданные className сливаются через tailwind-merge, так что конфликтующая утилита действительно побеждает. Всё, что содержит текст, берёт его из props; для роутера хлебные крошки принимают собственный компонент ссылки. Модальные окна построены на нативном <dialog>, а типы заставляют указывать aria-label у иконочных кнопок. Пакет собирается в dist и ставится из tarball релиза на GitHub, чтобы установка работала и в Docker-сборке.',
-        en: 'The @forest/ui package: design tokens in CSS (bg-void, border-steel, text-haze), four ready-made value sets — dark/light theme and cold/warm palette — and React primitives: buttons, forms, cards, menus, modals, breadcrumbs. Variants are defined with class-variance-authority, and passed classNames are merged through tailwind-merge, so a conflicting utility really wins. Anything with text takes it from props; for routing, breadcrumbs accept your own link component. Modals are built on the native <dialog>, and the types force an aria-label on icon buttons. The package ships compiled in dist and installs from a GitHub Release tarball, so installation works in a Docker build too.',
-      },
-      outcome: {
-        ru: 'Готовая библиотека с живым демо на GitHub Pages, тестами на Vitest и Testing Library, CI и автоматическим релизом tarball. Новые проекты начинаются с установки пакета, а не с копирования компонентов.',
-        en: 'A finished library with a live demo on GitHub Pages, Vitest and Testing Library tests, CI and automated tarball releases. New projects now start by installing the package, not by copying components.',
-      },
-      gallery: [
-        galleryImage('forest-ui', 'forest-ui-01.png', 1280, 760, {
-          ru: 'Демо: тёмная тема, холодная палитра',
-          en: 'Demo: dark theme, cold palette',
-        }),
-        galleryImage('forest-ui', 'forest-ui-02.png', 1280, 760, {
-          ru: 'Демо: светлая тема, тёплая палитра',
-          en: 'Demo: light theme, warm palette',
         }),
       ],
     },
@@ -248,11 +189,13 @@ export const projects: Project[] = [
       repo: 'RunForest1/reflecsion',
     },
     cover: {
-      src: '/covers/reflecsion.svg',
+      src: '/covers/reflecsion.webp',
+      srcSet: '/covers/reflecsion-800.webp 800w, /covers/reflecsion.webp 1600w',
       alt: { ru: 'Голосовая дорожка превращается в строки текста', en: 'A waveform turning into lines of text' },
       width: 1600,
       height: 1000,
     },
+    ogImage: '/og/reflecsion.png',
     case: {
       problem: {
         ru: 'Встроенный диктофон Obsidian пишет голосовые заметки, но не расшифровывает их, а держать расшифровку в облаке не хотелось: это приватный контент, и облачные сервисы часто плохо справляются с русским. Нужен был плагин, который делает транскрипцию прямо на машине, работает без интернета после установки и складывает результат в vault рядом с записью.',

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
-import { withBase } from '@/lib/assetUrl'
+import { withBase, withBaseSrcSet } from '@/lib/assetUrl'
 import { pick, useLocale, useT } from '@/lib/i18n'
 import type { Image } from '@/types/project'
 
@@ -9,19 +9,19 @@ interface GalleryProps {
 }
 
 const ICON_BUTTON_CLASSES =
-  'border border-steel p-2 text-haze transition-colors duration-150 ease-out hover:border-signal hover:text-ice'
+  'border border-steel bg-void/80 p-2 text-haze transition-colors duration-150 ease-out hover:border-signal hover:text-ice'
 
 /**
- * Галерея с лайтбоксом: клик открывает изображение крупно, закрытие по Esc и
- * клику вне, фокус возвращается на миниатюру, стрелки переключают кадры
- * (CLAUDE.md, раздел 9, итерация 3).
+ * Галерея с лайтбоксом на нативном <dialog>: он сам удерживает фокус внутри,
+ * помечает фон инертным и закрывается по Esc. Фокус возвращается на
+ * миниатюру, стрелки переключают кадры.
  */
 export default function Gallery({ images }: GalleryProps) {
   const locale = useLocale()
   const t = useT()
   const [openIndex, setOpenIndex] = useState<number | null>(null)
   const triggerRefs = useRef<(HTMLButtonElement | null)[]>([])
-  const dialogRef = useRef<HTMLDivElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
   function close() {
     const index = openIndex
@@ -34,34 +34,20 @@ export default function Gallery({ images }: GalleryProps) {
   }
 
   useEffect(() => {
-    if (openIndex === null) return
+    const dialog = dialogRef.current
+    if (openIndex === null || !dialog) return
 
-    dialogRef.current?.focus()
+    if (!dialog.open) dialog.showModal()
+    dialog.focus()
+
     const originalOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
-    // Логика продублирована с close()/step() намеренно: эффект должен зависеть
-    // только от openIndex и images.length, иначе он пересоздавал бы слушателя
-    // на каждый рендер (close/step — новые функции каждый раз).
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
-        setOpenIndex((current) => {
-          if (current !== null) triggerRefs.current[current]?.focus()
-          return null
-        })
-      } else if (event.key === 'ArrowRight') {
-        setOpenIndex((current) => (current === null ? current : (current + 1) % images.length))
-      } else if (event.key === 'ArrowLeft') {
-        setOpenIndex((current) => (current === null ? current : (current - 1 + images.length) % images.length))
-      }
-    }
-
-    document.addEventListener('keydown', onKeyDown)
     return () => {
-      document.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = originalOverflow
+      if (dialog.open) dialog.close()
     }
-  }, [openIndex, images.length])
+  }, [openIndex])
 
   if (images.length === 0) return null
 
@@ -82,10 +68,13 @@ export default function Gallery({ images }: GalleryProps) {
             >
               <img
                 src={withBase(image.src)}
+                srcSet={image.srcSet ? withBaseSrcSet(image.srcSet) : undefined}
+                sizes="(min-width: 640px) 33vw, 50vw"
                 alt={pick(locale, image.alt)}
                 width={image.width}
                 height={image.height}
                 loading="lazy"
+                decoding="async"
                 className="aspect-[8/5] w-full object-cover"
               />
             </button>
@@ -94,19 +83,28 @@ export default function Gallery({ images }: GalleryProps) {
       </ul>
 
       {openImage && (
-        // Клик по фону (не по картинке) закрывает лайтбокс — клавиатурный эквивалент
-        // (Esc) уже обрабатывается глобальным слушателем в useEffect выше.
-        // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
-        <div
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- <dialog> is the interactive modal itself; Esc is handled via onCancel, arrows via onKeyDown.
+        <dialog
           ref={dialogRef}
-          role="dialog"
-          aria-modal="true"
           aria-label={t.project.lightboxAriaLabel}
           tabIndex={-1}
+          onCancel={(event) => {
+            event.preventDefault()
+            close()
+          }}
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowRight') {
+              event.preventDefault()
+              step(1)
+            } else if (event.key === 'ArrowLeft') {
+              event.preventDefault()
+              step(-1)
+            }
+          }}
           onClick={(event) => {
             if (event.target === event.currentTarget) close()
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-void/90 p-6 outline-none"
+          className="fixed inset-0 m-0 flex h-full max-h-none w-full max-w-none items-center justify-center border-0 bg-transparent p-6 backdrop:bg-void/90"
         >
           <button
             type="button"
@@ -140,12 +138,14 @@ export default function Gallery({ images }: GalleryProps) {
 
           <img
             src={withBase(openImage.src)}
+            srcSet={openImage.srcSet ? withBaseSrcSet(openImage.srcSet) : undefined}
+            sizes="100vw"
             alt={pick(locale, openImage.alt)}
             width={openImage.width}
             height={openImage.height}
             className="max-h-full max-w-full object-contain"
           />
-        </div>
+        </dialog>
       )}
     </>
   )

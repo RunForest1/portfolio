@@ -75,11 +75,11 @@ export default function ProjectPage() {
       '@type': 'CreativeWork',
       name: pick(locale, project.title),
       description: pick(locale, project.tagline),
-      url: `${SITE_URL}/work/${project.slug}`,
-      image: `${SITE_URL}${project.cover.src}`,
+      url: `${SITE_URL}/work/${project.slug}/`,
+      image: `${SITE_URL}${project.ogImage ?? project.cover.src}`,
       dateCreated: String(project.year),
       keywords: project.stack.map((id) => techLabelById.get(id) ?? id).join(', '),
-      author: { '@type': 'Person', name: SITE_NAME, url: SITE_URL },
+      author: { '@type': 'Person', name: pick(locale, SITE_NAME), url: SITE_URL },
     }
   }, [project, locale])
 
@@ -94,10 +94,10 @@ export default function ProjectPage() {
   return (
     <article>
       <PageMeta
-        title={`${pick(locale, project.title)} — ${SITE_NAME}`}
+        title={`${pick(locale, project.title)} — ${pick(locale, SITE_NAME)}`}
         description={pick(locale, project.tagline)}
-        path={`/work/${project.slug}`}
-        image={`${SITE_URL}${project.cover.src}`}
+        path={`/work/${project.slug}/`}
+        image={`${SITE_URL}${project.ogImage ?? project.cover.src}`}
       />
       {caseLd && <JsonLd data={caseLd} />}
       <div className="mx-auto max-w-[1200px] px-6 pb-16 pt-24 md:px-16">
@@ -125,6 +125,17 @@ export default function ProjectPage() {
         </ul>
         <ProjectLinks project={project} />
       </div>
+
+      <Section id="highlights" title={t.project.keyResults}>
+        <ul className="mt-4 max-w-[72ch] space-y-3 text-ice marker:text-steel">
+          {project.highlights.map((highlight, index) => (
+            <li key={index} className="flex gap-3">
+              <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-steel" />
+              <span>{pick(locale, highlight)}</span>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section id="problem" title={t.project.problem}>
         <p className="mt-4 max-w-[72ch] text-ice">{pick(locale, projectCase.problem)}</p>
@@ -156,7 +167,7 @@ export default function ProjectPage() {
           className="mx-auto flex max-w-[1200px] flex-wrap justify-between gap-6 border-t border-steel px-6 py-16 md:px-16"
         >
           {prevProject ? (
-            <Link to={`/work/${prevProject.slug}`} className="group flex flex-col gap-1">
+            <Link to={`/work/${prevProject.slug}/`} className="group flex flex-col gap-1">
               <span className="mono text-xs text-haze">{t.project.prevProject}</span>
               <span className="inline-flex items-center gap-2 text-ice transition-colors duration-150 ease-out group-hover:text-signal">
                 <ArrowLeft aria-hidden="true" className="size-4" />
@@ -167,7 +178,7 @@ export default function ProjectPage() {
             <span />
           )}
           {nextProject && (
-            <Link to={`/work/${nextProject.slug}`} className="group flex flex-col items-end gap-1 text-right">
+            <Link to={`/work/${nextProject.slug}/`} className="group flex flex-col items-end gap-1 text-right">
               <span className="mono text-xs text-haze">{t.project.nextProject}</span>
               <span className="inline-flex items-center gap-2 text-ice transition-colors duration-150 ease-out group-hover:text-signal">
                 {pick(locale, nextProject.title)}

@@ -1,11 +1,10 @@
 import type { Tech } from '@/types/tech'
 
 /**
- * Справочник технологий для секции «Стек» и для фильтра в «Проектах».
- * Раздел «Проекты» показывает чипом фильтра только то, что реально
- * встречается в чьём-то `Project.stack` (см. lib/projectFilter.ts) — так что
- * инструменты вроде Zed или Jenkins, которые ни к одному проекту не
- * привязаны, в фильтре не появятся, а в секции «Стек» будут видны всегда.
+ * Справочник технологий для тегов проектов, опыта и фильтра в «Проектах».
+ * Фильтр показывает только то, что реально встречается в чьём-то
+ * `Project.stack` (см. lib/projectFilter.ts), поэтому инструменты без
+ * привязки к проекту в чипах не появляются.
  */
 export const stack: Tech[] = [
   { id: 'react', label: 'React', category: 'frontend' },
@@ -15,6 +14,11 @@ export const stack: Tech[] = [
   { id: 'threejs', label: 'three.js', category: 'frontend' },
   { id: 'zustand', label: 'Zustand', category: 'frontend' },
   { id: 'react-router', label: 'React Router', category: 'frontend' },
+  { id: 'html', label: 'HTML', category: 'frontend' },
+  { id: 'css', label: 'CSS', category: 'frontend' },
+  { id: 'javascript', label: 'JavaScript', category: 'frontend' },
+  { id: 'scss', label: 'SCSS', category: 'frontend' },
+  { id: 'bootstrap', label: 'Bootstrap', category: 'frontend' },
   { id: 'nodejs', label: 'Node.js', category: 'backend' },
   { id: 'nestjs', label: 'NestJS', category: 'backend' },
   { id: 'express', label: 'Express', category: 'backend' },
@@ -24,12 +28,15 @@ export const stack: Tech[] = [
   { id: 'drizzle', label: 'Drizzle ORM', category: 'backend' },
   { id: 'bun', label: 'Bun', category: 'tooling' },
   { id: 'docker', label: 'Docker', category: 'infra' },
+  { id: 'bitrix', label: 'Bitrix', category: 'backend' },
+  { id: 'php', label: 'PHP', category: 'backend' },
   { id: 'jenkins', label: 'Jenkins', category: 'infra' },
   { id: 'grafana', label: 'Grafana', category: 'infra' },
   { id: 'prometheus', label: 'Prometheus', category: 'infra' },
   { id: 'linux', label: 'Linux (Ubuntu)', category: 'infra' },
   { id: 'vite', label: 'Vite', category: 'tooling' },
   { id: 'vitest', label: 'Vitest', category: 'tooling' },
+  { id: 'storybook', label: 'Storybook', category: 'tooling' },
   { id: 'grammy', label: 'grammY (Telegram-боты)', category: 'tooling' },
   { id: 'claude', label: 'Claude Code', category: 'tooling' },
   { id: 'codex', label: 'Codex', category: 'tooling' },

@@ -4,21 +4,39 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>RunForest1 — фронтенд-разработчик</title>
+    <title>Никита — фронтенд-разработчик</title>
+    <!-- Тема и язык применяются до первого кадра: иначе при сохранённой светлой теме
+         страница успевает мигнуть тёмной, а 3D-сцена читает ещё старый цвет. -->
+    <script type="text/javascript">
+      (function () {
+        try {
+          var theme = JSON.parse(localStorage.getItem('portfolio:theme') || '"dark"')
+          if (theme === 'light') document.documentElement.dataset.theme = 'light'
+          var locale = JSON.parse(localStorage.getItem('portfolio:locale') || '"ru"')
+          if (locale === 'en') document.documentElement.lang = 'en'
+        } catch (error) {
+          // Приватный режим или битый JSON — остаются дефолтные тема и язык.
+        }
+      })()
+    </script>
     <!--
       Статичные теги ниже дублируют то, что PageMeta/JsonLd (src/components/)
       выставляют на клиенте: краулеры превью соцсетей (Telegram, Facebook,
       LinkedIn) не выполняют JS и читают только этот, исходный HTML.
       SITE_URL — см. src/data/site.ts; при смене домена поправить и здесь.
     -->
-    <meta name="description" content="Фронтенд-разработчик: React, TypeScript, Tailwind CSS, three.js. Портфолио с разбором проектов." />
+    <meta name="description" content="Никита — фронтенд-разработчик из Томска. React, TypeScript, Bitrix, вёрстка и парсинг данных. Портфолио и резюме." />
     <link rel="canonical" href="https://runforest1.github.io/portfolio/" />
+    <meta property="og:site_name" content="Никита" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="RunForest1 — фронтенд-разработчик" />
-    <meta property="og:description" content="Фронтенд-разработчик: React, TypeScript, Tailwind CSS, three.js. Портфолио с разбором проектов." />
+    <meta property="og:title" content="Никита — фронтенд-разработчик" />
+    <meta property="og:description" content="Никита — фронтенд-разработчик из Томска. React, TypeScript, Bitrix, вёрстка и парсинг данных. Портфолио и резюме." />
     <meta property="og:url" content="https://runforest1.github.io/portfolio/" />
     <meta property="og:image" content="https://runforest1.github.io/portfolio/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Никита — фронтенд-разработчик" />
+    <meta name="twitter:description" content="Никита — фронтенд-разработчик из Томска. React, TypeScript, Bitrix, вёрстка и парсинг данных." />
+    <meta name="twitter:image" content="https://runforest1.github.io/portfolio/og-image.png" />
     <!--
       GitHub Pages отдаёт public/404.html на любой путь, которого нет среди
       статических файлов (например /portfolio/work/my-project) — а у нас это

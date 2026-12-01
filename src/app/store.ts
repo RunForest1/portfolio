@@ -1,5 +1,6 @@
 import { create } from 'zustand'
 import { getStorageItem, setStorageItem } from '@/lib/storage'
+import { applyLocale, applyTheme } from '@/lib/theme'
 import type { SceneIntensity } from '@/types/scene'
 import type { Locale } from '@/types/i18n'
 
@@ -25,7 +26,7 @@ interface UIState {
   locale: Locale
   setLocale: (value: Locale) => void
   toggleLocale: () => void
-  /** Тема — переключатель в футере, состояние переживает перезагрузку. */
+  /** Тема — переключатель в шапке, состояние переживает перезагрузку. */
   theme: Theme
   setTheme: (value: Theme) => void
   toggleTheme: () => void
@@ -50,23 +51,27 @@ export const useUIStore = create<UIState>((set) => ({
   toggleMenu: () => set((state) => ({ menuOpen: !state.menuOpen })),
   locale: getStorageItem<Locale>(LOCALE_KEY, 'ru'),
   setLocale: (value) => {
+    applyLocale(value)
     setStorageItem(LOCALE_KEY, value)
     set({ locale: value })
   },
   toggleLocale: () =>
     set((state) => {
       const next: Locale = state.locale === 'ru' ? 'en' : 'ru'
+      applyLocale(next)
       setStorageItem(LOCALE_KEY, next)
       return { locale: next }
     }),
   theme: getStorageItem<Theme>(THEME_KEY, 'dark'),
   setTheme: (value) => {
+    applyTheme(value)
     setStorageItem(THEME_KEY, value)
     set({ theme: value })
   },
   toggleTheme: () =>
     set((state) => {
       const next: Theme = state.theme === 'dark' ? 'light' : 'dark'
+      applyTheme(next)
       setStorageItem(THEME_KEY, next)
       return { theme: next }
     }),

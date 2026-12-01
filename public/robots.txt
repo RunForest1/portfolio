@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Резюме доступно по прямой ссылке, но не должно попадать в индекс.
+Disallow: /portfolio/resume
+
 Sitemap: https://runforest1.github.io/portfolio/sitemap.xml
